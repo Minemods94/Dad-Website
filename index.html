@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parmod Kumar Engineering Works | Industrial Machines Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --steel:#06090f;
+  --steel2:#0d1117;
+  --steel3:#161b25;
+  --steel4:#1e2636;
+  --orange:#f97316;
+  --orange2:#fb923c;
+  --amber:#fbbf24;
+  --cyan:#22d3ee;
+  --blue:#3b82f6;
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+  --border:rgba(249,115,22,0.25);
+  --glow:0 0 30px rgba(249,115,22,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Rajdhani',sans-serif;background:var(--steel);color:var(--text);overflow-x:hidden;}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--steel);}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px;}
+
+/* ---- NAV ---- */
+nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  background:rgba(6,9,15,0.97);
+  border-bottom:2px solid var(--orange);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:68px;
+  box-shadow:0 4px 30px rgba(249,115,22,0.15);
+}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo-gear{
+  width:44px;height:44px;
+  border:2px solid var(--orange);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  animation:spin 6s linear infinite;
+  box-shadow:0 0 15px rgba(249,115,22,0.4);
+  position:relative;
+}
+.logo-gear::after{
+  content:'';position:absolute;inset:-4px;
+  border:1px dashed rgba(249,115,22,0.4);
+  border-radius:50%;
+  animation:spin 3s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;line-height:1.1;}
+.logo-text span{color:var(--orange);}
+.logo-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{
+  color:var(--text);text-decoration:none;font-size:14px;
+  font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  transition:color .2s;position:relative;padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:2px;background:var(--orange);
+  transition:width .3s;
+}
+.nav-links a:hover{color:var(--orange);}
+.nav-links a:hover::after{width:100%;}
+.nav-btn{
+  background:linear-gradient(135deg,var(--orange),#ea580c);
+  color:#000;border:none;padding:10px 26px;
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  transition:all .3s;box-shadow:0 0 20px rgba(249,115,22,0.4);
+}
+.nav-btn:hover{
+  background:linear-gradient(135deg,var(--amber),var(--orange));
+  box-shadow:0 0 30px rgba(249,115,22,0.6);
+  transform:translateY(-1px);
+}
+
+/* ---- PAGE SYSTEM ---- */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ---- TICKER ---- */
+.ticker{
+  background:linear-gradient(90deg,var(--orange),#ea580c,var(--orange));
+  overflow:hidden;white-space:nowrap;padding:10px 0;margin-top:68px;
+}
+.ticker-inner{
+  display:inline-block;
+  animation:ticker 30s linear infinite;
+  font-family:'Bebas Neue',sans-serif;font-size:17px;color:#000;letter-spacing:2.5px;
+}
+@keyframes ticker{from{transform:translateX(100vw);}to{transform:translateX(-100%);}}
+
+/* ---- HERO ---- */
+.hero{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(249,115,22,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(34,211,238,0.05) 0%, transparent 50%),
+    linear-gradient(160deg,#06090f 0%,#0a0f1e 50%,#060c18 100%);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;padding:80px 0 40px;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(249,115,22,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249,115,22,0.05) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{to{background-position:60px 60px;}}
+
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.particle{
+  position:absolute;width:2px;height:2px;
+  background:var(--orange);border-radius:50%;
+  animation:float var(--dur,8s) var(--delay,0s) infinite linear;
+  opacity:0;
+}
+@keyframes float{
+  0%{opacity:0;transform:translateY(100vh) translateX(0);}
+  10%{opacity:0.6;}
+  90%{opacity:0.4;}
+  100%{opacity:0;transform:translateY(-100px) translateX(var(--drift,20px));}
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  max-width:1200px;margin:0 auto;padding:0 40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(249,115,22,0.1);
+  border:1px solid rgba(249,115,22,0.5);
+  padding:6px 18px;margin-bottom:24px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;color:var(--orange);letter-spacing:2px;
+  animation:pulse-border 2s infinite;
+}
+@keyframes pulse-border{
+  0%,100%{box-shadow:0 0 5px rgba(249,115,22,0.2);}
+  50%{box-shadow:0 0 15px rgba(249,115,22,0.5);}
+}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:78px;line-height:0.92;letter-spacing:3px;
+  margin-bottom:24px;
+  animation:fadeUp .8s ease both;
+}
+.hero-title span{
+  color:var(--orange);
+  text-shadow:0 0 40px rgba(249,115,22,0.5);
+}
+.hero-title .outline{
+  -webkit-text-stroke:2px var(--orange);
+  color:transparent;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.hero-sub{
+  font-size:17px;color:var(--muted);line-height:1.7;
+  margin-bottom:36px;max-width:500px;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .8s .4s ease both;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--orange),#dc2626);
+  color:#fff;border:none;padding:14px 34px;
+  font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:all .3s;box-shadow:0 8px 25px rgba(249,115,22,0.4);
+  position:relative;overflow:hidden;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--amber),var(--orange));
+  opacity:0;transition:opacity .3s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(249,115,22,0.5);}
+.btn-primary:hover::before{opacity:1;}
+.btn-primary span{position:relative;z-index:1;}
+.btn-secondary{
+  background:transparent;color:var(--text);
+  border:2px solid rgba(255,255,255,0.2);padding:14px 34px;
+  font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+  transition:all .3s;
+}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-3px);}
+
+/* STATS */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  margin-top:44px;border:1px solid var(--border);
+  animation:fadeUp .8s .6s ease both;
+  box-shadow:var(--glow);
+}
+.stat-item{
+  background:var(--steel2);padding:18px 12px;text-align:center;
+  transition:background .3s;
+}
+.stat-item:hover{background:var(--steel3);}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;font-size:38px;
+  color:var(--orange);line-height:1;
+  text-shadow:0 0 20px rgba(249,115,22,0.4);
+}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:1px;}
+
+/* HERO IMAGE */
+.hero-img-wrap{position:relative;animation:fadeUp .8s .3s ease both;}
+.hero-img-3d{
+  position:relative;
+  transform-style:preserve-3d;
+  animation:float3d 6s ease-in-out infinite;
+}
+@keyframes float3d{
+  0%,100%{transform:perspective(800px) rotateY(-3deg) rotateX(2deg);}
+  50%{transform:perspective(800px) rotateY(3deg) rotateX(-2deg);}
+}
+.hero-img-border{
+  border:2px solid var(--orange);
+  position:relative;
+  box-shadow:var(--glow),inset 0 0 30px rgba(249,115,22,0.05);
+}
+.hero-img-border::before{
+  content:'';position:absolute;
+  top:-10px;left:-10px;right:10px;bottom:10px;
+  border:1px solid rgba(249,115,22,0.2);pointer-events:none;
+}
+.hero-img-border::after{
+  content:'';position:absolute;
+  top:10px;left:10px;right:-10px;bottom:-10px;
+  border:1px solid rgba(249,115,22,0.1);pointer-events:none;
+}
+.hero-img-border img{width:100%;display:block;filter:brightness(0.9) contrast(1.1);}
+.hero-corner{
+  position:absolute;width:16px;height:16px;border-color:var(--amber);border-style:solid;
+}
+.corner-tl{top:-2px;left:-2px;border-width:3px 0 0 3px;}
+.corner-tr{top:-2px;right:-2px;border-width:3px 3px 0 0;}
+.corner-bl{bottom:-2px;left:-2px;border-width:0 0 3px 3px;}
+.corner-br{bottom:-2px;right:-2px;border-width:0 3px 3px 0;}
+.hero-label{
+  position:absolute;bottom:-20px;right:-20px;
+  background:linear-gradient(135deg,var(--orange),#dc2626);
+  color:#fff;padding:10px 24px;
+  font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;
+  box-shadow:0 8px 25px rgba(249,115,22,0.4);
+}
+.scan-line{
+  position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:scan 3s ease-in-out infinite;
+  opacity:0.6;
+}
+@keyframes scan{
+  0%{top:0%;opacity:0;}
+  10%{opacity:0.8;}
+  90%{opacity:0.6;}
+  100%{top:100%;opacity:0;}
+}
+
+/* ---- SECTION BASE ---- */
+section{padding:80px 40px;max-width:1200px;margin:0 auto;}
+.full-section{padding:80px 0;}
+.full-section > section{padding-top:0;padding-bottom:0;}
+.section-label{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--orange);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:54px;letter-spacing:2px;margin-bottom:20px;
+}
+.divider{
+  width:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--amber));
+  margin-bottom:44px;border-radius:2px;
+  animation:dividerGrow 1s .2s forwards;
+}
+@keyframes dividerGrow{to{width:80px;}}
+
+/* ---- ABOUT ---- */
+.about-wrap{background:linear-gradient(160deg,var(--steel2),var(--steel3));}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-text p{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:16px;}
+.feat-list{list-style:none;margin-top:28px;}
+.feat-list li{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);
+  font-size:15px;font-weight:500;
+  transition:color .2s;
+}
+.feat-list li:hover{color:var(--orange);}
+.feat-list li::before{content:'▶';color:var(--orange);font-size:9px;flex-shrink:0;}
+.profile-card{
+  background:var(--steel);
+  border:1px solid var(--border);
+  padding:36px;position:relative;overflow:hidden;
+  transform-style:preserve-3d;
+  transition:transform .4s;
+}
+.profile-card:hover{transform:perspective(600px) rotateY(-3deg) rotateX(2deg);}
+.profile-card::after{
+  content:'';position:absolute;top:0;right:0;
+  width:4px;height:100%;background:linear-gradient(var(--orange),var(--amber));
+}
+.profile-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:1px;background:linear-gradient(90deg,transparent,var(--orange),transparent);
+}
+.profile-card h3{
+  font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--orange);
+  margin-bottom:20px;letter-spacing:2px;
+}
+.spec-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:14px;
+}
+.spec-row:last-child{border-bottom:none;}
+.spec-l{color:var(--muted);}
+.spec-v{color:var(--amber);font-weight:700;}
+
+/* ---- PRODUCTS PREVIEW ---- */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.prod-card{
+  background:var(--steel2);
+  border:1px solid rgba(255,255,255,0.05);
+  overflow:hidden;cursor:pointer;
+  transition:all .4s;position:relative;
+  transform-style:preserve-3d;
+}
+.prod-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(249,115,22,0.1),transparent);
+  opacity:0;transition:opacity .3s;z-index:1;pointer-events:none;
+}
+.prod-card:hover{
+  border-color:var(--orange);
+  transform:perspective(600px) translateY(-8px) rotateX(3deg);
+  box-shadow:0 25px 50px rgba(0,0,0,0.5),0 0 30px rgba(249,115,22,0.15);
+}
+.prod-card:hover::before{opacity:1;}
+.prod-card img{
+  width:100%;height:220px;object-fit:cover;
+  filter:brightness(0.85);transition:all .5s;display:block;
+}
+.prod-card:hover img{filter:brightness(1.05) contrast(1.05);transform:scale(1.05);}
+.prod-card-body{padding:24px;}
+.prod-tag{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan);letter-spacing:2px;margin-bottom:8px;}
+.prod-card h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;margin-bottom:8px;}
+.prod-card p{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+.prod-price{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--amber);}
+.prod-price small{font-size:14px;color:var(--muted);font-family:'Rajdhani',sans-serif;}
+
+/* ---- WHY US ---- */
+.why-wrap{background:linear-gradient(160deg,var(--steel3),var(--steel2));}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.why-card{
+  background:var(--steel);
+  border:1px solid rgba(255,255,255,0.04);
+  padding:32px 22px;text-align:center;
+  transition:all .4s;position:relative;overflow:hidden;
+  transform-style:preserve-3d;
+}
+.why-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);
+  transform:scaleX(0);transition:transform .4s;
+}
+.why-card:hover{
+  border-color:rgba(249,115,22,0.3);
+  transform:perspective(600px) translateY(-6px) rotateX(4deg);
+  box-shadow:0 20px 40px rgba(0,0,0,0.4),0 0 20px rgba(249,115,22,0.1);
+}
+.why-card:hover::after{transform:scaleX(1);}
+.why-icon{font-size:40px;margin-bottom:16px;display:block;}
+.why-card h4{font-family:'Bebas Neue',sans-serif;font-size:21px;color:var(--orange);letter-spacing:1px;margin-bottom:8px;}
+.why-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ---- CONTACT ---- */
+.contact-wrap{background:linear-gradient(160deg,var(--steel2),var(--steel));}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.c-info h3{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--orange);letter-spacing:2px;margin-bottom:24px;}
+.c-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px;}
+.c-icon{
+  width:46px;height:46px;
+  background:rgba(249,115,22,0.1);
+  border:1px solid rgba(249,115,22,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  transition:all .3s;
+}
+.c-item:hover .c-icon{background:var(--orange);box-shadow:0 0 20px rgba(249,115,22,0.4);}
+.c-item h5{font-size:11px;color:var(--orange);margin-bottom:4px;letter-spacing:1.5px;font-weight:700;}
+.c-item p{font-size:15px;color:var(--text);}
+.enquiry-form{
+  background:var(--steel2);
+  border:1px solid var(--border);
+  padding:36px;
+  transition:box-shadow .3s;
+}
+.enquiry-form:hover{box-shadow:var(--glow);}
+
+/* ---- FORM ELEMENTS ---- */
+.form-group{margin-bottom:18px;}
+.form-group label{
+  display:block;font-size:11px;color:var(--muted);
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;font-weight:600;
+}
+.form-group input,
+.form-group textarea,
+.form-group select{
+  width:100%;padding:12px 16px;
+  background:var(--steel3);
+  border:1px solid rgba(255,255,255,0.08);
+  color:var(--text);font-family:'Rajdhani',sans-serif;
+  font-size:16px;outline:none;resize:vertical;
+  transition:all .2s;
+}
+.form-group input:focus,
+.form-group textarea:focus{
+  border-color:var(--orange);
+  box-shadow:0 0 15px rgba(249,115,22,0.15);
+}
+.btn-submit{
+  width:100%;background:linear-gradient(135deg,var(--orange),#ea580c);
+  border:none;padding:15px;
+  font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:#000;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all .3s;box-shadow:0 8px 25px rgba(249,115,22,0.3);
+}
+.btn-submit:hover{
+  background:linear-gradient(135deg,var(--amber),var(--orange));
+  box-shadow:0 12px 35px rgba(249,115,22,0.5);
+  transform:translateY(-2px);
+}
+.whatsapp-note{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(37,211,102,0.08);
+  border:1px solid rgba(37,211,102,0.25);
+  padding:10px 14px;margin-top:10px;
+  font-size:12px;color:#4ade80;
+}
+
+/* ---- FOOTER ---- */
+footer{
+  background:#03050a;
+  border-top:2px solid var(--orange);
+  padding:44px 40px;text-align:center;
+}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;margin-bottom:10px;}
+.footer-logo span{color:var(--orange);}
+footer p{color:var(--muted);font-size:14px;}
+
+/* ========== PRODUCTS PAGE ========== */
+.prod-page-hero{
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(249,115,22,0.07) 0%, transparent 60%),
+    linear-gradient(160deg,var(--steel) 0%,#080e1c 100%);
+  padding:120px 40px 60px;text-align:center;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.prod-page-hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(249,115,22,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(249,115,22,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.prod-page-hero h1{
+  font-family:'Bebas Neue',sans-serif;font-size:62px;letter-spacing:4px;position:relative;
+}
+.prod-page-hero h1 span{color:var(--orange);text-shadow:0 0 30px rgba(249,115,22,0.4);}
+.prod-page-hero p{color:var(--muted);font-size:17px;margin-top:12px;position:relative;}
+
+.products-list{padding:60px 40px;max-width:1200px;margin:0 auto;}
+
+/* FULL PRODUCT CARD */
+.pf-card{
+  background:var(--steel2);
+  border:1px solid rgba(255,255,255,0.05);
+  margin-bottom:50px;
+  display:grid;grid-template-columns:1.2fr 1fr;
+  overflow:hidden;
+  transition:all .4s;
+  transform-style:preserve-3d;
+}
+.pf-card:hover{
+  border-color:rgba(249,115,22,0.4);
+  box-shadow:0 30px 60px rgba(0,0,0,0.5),var(--glow);
+}
+.pf-card.rev{grid-template-columns:1fr 1.2fr;}
+.pf-card.rev .pf-media{order:2;}
+.pf-card.rev .pf-body{order:1;}
+
+.pf-media{position:relative;overflow:hidden;min-height:400px;}
+.pf-media img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s;filter:brightness(0.85);
+}
+.pf-card:hover .pf-media img{transform:scale(1.05);filter:brightness(0.95);}
+.pf-media video{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.pf-badge{
+  position:absolute;top:20px;left:20px;
+  background:linear-gradient(135deg,var(--orange),#dc2626);
+  color:#fff;padding:6px 18px;
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;
+  box-shadow:0 4px 15px rgba(249,115,22,0.4);z-index:1;
+}
+
+.pf-body{padding:48px 40px;display:flex;flex-direction:column;justify-content:center;}
+.pf-tag{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan);letter-spacing:3px;margin-bottom:12px;}
+.pf-title{
+  font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:2px;
+  margin-bottom:16px;line-height:1;
+}
+.pf-desc{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:22px;}
+.pf-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:26px;}
+.pf-spec{
+  background:var(--steel3);padding:10px 14px;
+  border-left:3px solid var(--orange);
+  transition:background .2s;
+}
+.pf-spec:hover{background:var(--steel4);}
+.pf-spec-l{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.pf-spec-v{font-size:14px;font-weight:700;color:var(--text);margin-top:3px;}
+.pf-price-row{display:flex;align-items:center;gap:18px;margin-bottom:26px;}
+.pf-price{
+  font-family:'Bebas Neue',sans-serif;font-size:50px;color:var(--amber);
+  letter-spacing:1px;line-height:1;
+  text-shadow:0 0 20px rgba(251,191,36,0.3);
+}
+.pf-price-note{font-size:12px;color:var(--muted);}
+.btn-order{
+  background:linear-gradient(135deg,var(--orange),#dc2626);
+  color:#fff;border:none;padding:15px 36px;
+  font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  width:fit-content;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:all .3s;box-shadow:0 8px 25px rgba(249,115,22,0.35);
+}
+.btn-order:hover{
+  background:linear-gradient(135deg,var(--amber),var(--orange));
+  transform:translateY(-3px);
+  box-shadow:0 15px 35px rgba(249,115,22,0.5);
+}
+
+/* VIDEO SECTION */
+.video-section{padding:0 40px 60px;max-width:1200px;margin:0 auto;}
+.video-wrap{
+  background:var(--steel3);border:1px solid var(--border);overflow:hidden;
+  position:relative;
+}
+.video-wrap video{width:100%;max-height:500px;display:block;}
+.video-label{
+  padding:14px 20px;font-family:'Bebas Neue',sans-serif;
+  font-size:20px;letter-spacing:1px;
+  border-top:2px solid var(--orange);color:var(--text);
+  background:var(--steel2);
+}
+
+/* IMAGE GALLERY */
+.gallery-section{padding:0 40px 60px;max-width:1200px;margin:0 auto;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:50px;}
+.gallery-grid img{
+  width:100%;height:250px;object-fit:cover;
+  border:1px solid var(--border);
+  transition:all .3s;
+}
+.gallery-grid img:hover{
+  transform:scale(1.02);
+  border-color:var(--orange);
+  box-shadow:0 10px 30px rgba(249,115,22,0.2);
+}
+
+/* SERVICES */
+.svc-section{background:linear-gradient(160deg,var(--steel2),var(--steel3));padding:60px 0;}
+.svc-section-inner{max-width:1200px;margin:0 auto;padding:0 40px;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.svc-card{
+  background:var(--steel);border:1px solid rgba(255,255,255,0.04);
+  padding:30px;position:relative;overflow:hidden;
+  transition:all .4s;transform-style:preserve-3d;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--orange),var(--amber));
+}
+.svc-card:hover{
+  border-color:rgba(249,115,22,0.3);
+  transform:perspective(600px) translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.4),var(--glow);
+}
+.svc-icon{font-size:34px;margin-bottom:14px;display:block;}
+.svc-card h4{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:1px;margin-bottom:6px;}
+.svc-price{color:var(--amber);font-size:19px;font-weight:700;margin-bottom:10px;}
+.svc-card p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:18px;}
+.btn-svc{
+  background:transparent;color:var(--orange);
+  border:1px solid var(--orange);padding:9px 22px;
+  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;
+}
+.btn-svc:hover{background:var(--orange);color:#000;}
+
+/* ---- MODAL ---- */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.9);z-index:9999;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--steel2);border:2px solid var(--orange);
+  width:100%;max-width:520px;margin:20px;
+  animation:modalIn .3s ease;
+  box-shadow:0 30px 60px rgba(0,0,0,0.8),var(--glow);
+}
+@keyframes modalIn{
+  from{transform:translateY(40px) scale(0.95);opacity:0;}
+  to{transform:none;opacity:1;}
+}
+.modal-head{
+  background:linear-gradient(135deg,var(--orange),#dc2626);
+  padding:18px 26px;display:flex;align-items:center;justify-content:space-between;
+}
+.modal-head h3{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:2px;}
+.modal-close{background:none;border:none;font-size:22px;color:#fff;cursor:pointer;font-weight:bold;}
+.modal-body{padding:28px;}
+.modal-prod{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--orange);
+  letter-spacing:1px;margin-bottom:22px;padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.success-msg{
+  display:none;background:rgba(74,222,128,0.1);border:2px solid #4ade80;
+  padding:22px;text-align:center;margin-top:18px;
+}
+.success-msg.show{display:block;}
+.success-msg h4{color:#4ade80;font-family:'Bebas Neue',sans-serif;font-size:22px;}
+.success-msg p{color:var(--muted);font-size:13px;margin-top:6px;}
+
+@media(max-width:768px){
+  .hero-content,.about-grid,.contact-grid,.pf-card,.pf-card.rev{grid-template-columns:1fr;}
+  .pf-card.rev .pf-media,.pf-card.rev .pf-body{order:unset;}
+  .prod-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .svc-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .pf-specs{grid-template-columns:1fr;}
+  .hero-title{font-size:50px;}
+  nav{padding:0 16px;}
+  .nav-links{display:none;}
+  .hero-stats{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-gear">⚙</div>
+    <div>
+      <div class="logo-text"><span>PARMOD</span> ENGINEERING</div>
+      <div class="logo-sub">GT KARNAL ROAD · DELHI</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="scrollTo('about')">About</a></li>
+    <li><a href="#" onclick="scrollTo('products-preview')">Products</a></li>
+    <li><a href="#" onclick="scrollTo('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="showPage('products')">📦 Order Now</button>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+
+<div class="ticker">
+  <div class="ticker-inner">⚙ ROPE MAKING MACHINES &nbsp;|&nbsp; ⚙ JHATKA WIRE MACHINES &nbsp;|&nbsp; ⚙ WELDING SERVICES &nbsp;|&nbsp; ⚙ MECHANICAL REPAIRS &nbsp;|&nbsp; ⚙ CUSTOM FABRICATION &nbsp;|&nbsp; 📍 GT KARNAL ROAD, ALIPUR, DELHI 110036 &nbsp;|&nbsp; 📱 +91 9873737566 &nbsp;|&nbsp; ⚙ PARMOD KUMAR ENGINEERING WORKS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">⚙ INDUSTRIAL MACHINERY SPECIALISTS — DELHI</div>
+      <h1 class="hero-title">
+        PRECISION<br><span>MACHINES</span><br><span class="outline">BUILT TO LAST</span>
+      </h1>
+      <p class="hero-sub">
+        Delhi's trusted manufacturer of industrial Rope Making Machines & Jhatka Wire Machines. Built with precision-grade steel, engineered for 24/7 industrial output.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('products')"><span>📦 Order Machines</span></button>
+        <button class="btn-secondary" onclick="scrollTo('about')">Learn More →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Years Exp.</div></div>
+        <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Machines Sold</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="hero-img-3d">
+        <div class="hero-img-border">
+          <div class="scan-line"></div>
+          <img src="assets/rope_machine_2.jpg" alt="Rope Making Machine">
+          <div class="hero-corner corner-tl"></div>
+          <div class="hero-corner corner-tr"></div>
+          <div class="hero-corner corner-bl"></div>
+          <div class="hero-corner corner-br"></div>
+        </div>
+        <div class="hero-label">ROPE MAKING MACHINE</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-wrap" id="about">
+  <section>
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">// ABOUT US</div>
+        <h2 class="section-title">PARMOD KUMAR <span style="color:var(--orange)">ENGINEERING WORKS</span></h2>
+        <div class="divider"></div>
+        <p>Contact us: kumarparmod13290@gmail.com</p>
+        <p>Parmod Kumar Engineering Works is a premier mechanical engineering company established in Delhi, specializing in the design, manufacturing, and supply of high-performance industrial machines. With over 15 years of hands-on experience, we have become a trusted name across India for quality machinery and reliable service.</p>
+        <p>Our flagship products — Rope Making Machines and Jhatka Wire Machines — are precision-engineered using high-quality MS steel, heavy-duty motors, and advanced mechanical assemblies. Every machine is factory-tested before dispatch to ensure peak performance from day one.</p>
+        <p>Located at GT Karnal Road, Alipur Delhi, we serve clients from small entrepreneurs to large-scale industrial units across India. Our workshop is equipped with modern fabrication and machining tools to deliver excellence in every product.</p>
+        <ul class="feat-list">
+          <li>Heavy-duty MS steel frame construction</li>
+          <li>Custom machine design & fabrication available</li>
+          <li>On-site installation & commissioning support</li>
+          <li>Dedicated after-sales service team</li>
+          <li>Pan-India delivery & logistics</li>
+          <li>Direct factory pricing — no middlemen</li>
+        </ul>
+      </div>
+      <div>
+        <div class="profile-card">
+          <h3>⚙ COMPANY PROFILE</h3>
+          <div class="spec-row">
+            <span class="spec-l">Owner / Proprietor</span>
+            <span class="spec-v">Parmod Kumar</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-l">Business Type</span>
+            <span class="spec-v">Manufacturer & Supplier</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-l">Specialization</span>
+            <span class="spec-v">Industrial Machinery</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-l">Phone / WhatsApp</span>
+            <span class="spec-v">+91 9873737566</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-l">Address</span>
+            <span class="spec-v">GT Karnal Road, Alipur, Delhi 110036</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-l">Services</span>
+            <span class="spec-v">Machines, Welding, Repair</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-l">Delivery</span>
+            <span class="spec-v">Pan-India 🚚</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PRODUCTS PREVIEW -->
+<div id="products-preview">
+  <section>
+    <div class="section-label">// OUR MACHINES</div>
+    <h2 class="section-title">FEATURED <span style="color:var(--orange)">PRODUCTS</span></h2>
+    <div class="divider"></div>
+    <div class="prod-grid">
+      <div class="prod-card" onclick="showPage('products')">
+        <img src="assets/rope_machine_1.jpg" alt="Rope Making Machine">
+        <div class="prod-card-body">
+          <div class="prod-tag">// MACHINE - 01</div>
+          <h3>ROPE MAKING MACHINE</h3>
+          <p>Industrial-grade rope making machine with 3-phase motor, multi-spool system, adjustable tension, and precision control panel.</p>
+          <div class="prod-price">₹1,60,000 <small>onwards</small></div>
+        </div>
+      </div>
+      <div class="prod-card" onclick="showPage('products')">
+        <img src="assets/rope_machine_3.jpg" alt="Jhatka Wire Machine">
+        <div class="prod-card-body">
+          <div class="prod-tag">// MACHINE - 02</div>
+          <h3>Rope Making Machine</h3>
+          <p>Industrial-grade rope making machine with 3-phase motor, multi-spool system, adjustable tension, and precision control panel.</p>
+          <div class="prod-price">₹1,60,000</div>
+        </div>
+      </div>
+      <div class="prod-card" onclick="showPage('products')">
+        <img src="assets/rope_machine_4.jpg" alt="Rope Machine Output">
+        <div class="prod-card-body">
+          <div class="prod-tag">// PRODUCT OUTPUT</div>
+          <h3>ROPE OUTPUT SAMPLE</h3>
+          <p>High-quality twisted rope produced by our machines — used in agriculture, shipping, construction, and packaging industries.</p>
+          <div class="prod-price" style="color:var(--cyan)">See Machine →</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <button class="btn-primary" onclick="showPage('products')"><span>VIEW ALL PRODUCTS & ORDER →</span></button>
+    </div>
+  </section>
+</div>
+
+<!-- WHY US -->
+<div class="why-wrap">
+  <section>
+    <div class="section-label">// WHY CHOOSE US</div>
+    <h2 class="section-title">OUR <span style="color:var(--orange)">STRENGTHS</span></h2>
+    <div class="divider"></div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">🏗</span>
+        <h4>HEAVY-DUTY BUILD</h4>
+        <p>Industrial MS steel frames, precision-machined parts & heavy-duty motors rated for 24/7 operation.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🔧</span>
+        <h4>EXPERT SUPPORT</h4>
+        <p>Full installation, operator training & on-site after-sales service across India by experienced engineers.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">💰</span>
+        <h4>BEST PRICING</h4>
+        <p>Direct factory pricing — no middlemen. Competitive rates with flexible payment options.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🚚</span>
+        <h4>PAN-INDIA DELIVERY</h4>
+        <p>Secure packaging & full logistics support for machine delivery across all Indian states.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <section>
+    <div class="section-label">// CONTACT US</div>
+    <h2 class="section-title">GET IN <span style="color:var(--orange)">TOUCH</span></h2>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div class="c-info">
+        <h3>📞 REACH US DIRECTLY</h3>
+        <div class="c-item">
+          <div class="c-icon">👤</div>
+          <div><h5>OWNER / PROPRIETOR</h5><p>Parmod Kumar</p></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📱</div>
+          <div><h5>PHONE & WHATSAPP</h5><p>+91 9873737566</p></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div><h5>ADDRESS</h5><p>GT Karnal Road, Alipur, Delhi 110036</p></div>
+        </div>
+        <div><h5>EMAIL</h5><p>Contact us: kumarparmod13290@gmail.com</p>
+        <div class="c-item">
+          <div class="c-icon">🕒</div>
+          <div><h5>WORKING HOURS</h5><p>Monday – Saturday: 9:00 AM – 7:00 PM</p></div>
+        </div>
+      </div>
+      <div class="enquiry-form">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--orange);letter-spacing:2px;margin-bottom:6px;">QUICK ENQUIRY</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:22px;">Fill the form and we'll contact you on WhatsApp instantly.</p>
+        <div class="form-group"><label>Your Name</label><input type="text" id="cname" placeholder="Enter your full name"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" id="cphone" placeholder="+91 XXXXXXXXXX"></div>
+        <div class="form-group"><label>Your Message</label><textarea id="cmsg" rows="4" placeholder="Describe what you need..."></textarea></div>
+        <button class="btn-submit" onclick="sendContact()"><span>📱</span> SEND ON WHATSAPP</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-logo"><span>PARMOD</span> KUMAR ENGINEERING WORKS</div>
+  <p style="margin-bottom:6px;">Quality Machines | Trusted Service | Made in India 🇮🇳</p>
+  <p>📱 +91 9873737566 &nbsp;|&nbsp; Owner: Parmod Kumar &nbsp;|&nbsp; 📍 GT Karnal Road, Alipur, Delhi 110036</p>
+  <p style="margin-top:14px;font-size:12px;">© 2026 Parmod Kumar Engineering Works. All Rights Reserved.</p>
+</footer>
+</div>
+
+<!-- ==================== PRODUCTS PAGE ==================== -->
+<div id="page-products" class="page">
+
+<div class="prod-page-hero">
+  <div class="section-label">// CATALOG & ORDERING</div>
+  <h1>OUR <span>MACHINES</span> & SERVICES</h1>
+  <p>Choose a machine or service — place your order directly via WhatsApp</p>
+  <button class="btn-secondary" style="margin-top:20px;" onclick="showPage('home')">← Back to Home</button>
+</div>
+
+<div class="products-list">
+
+  <!-- ROPE MACHINE -->
+  <div class="pf-card">
+    <div class="pf-media">
+      <video autoplay muted loop playsinline>
+        <source src="assets/rope_machine_video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="pf-badge">BESTSELLER</div>
+    </div>
+    <div class="pf-body">
+      <div class="pf-tag">// MACHINE - 01 | INDUSTRIAL GRADE</div>
+      <div class="pf-title">ROPE MAKING<br>MACHINE</div>
+      <p class="pf-desc">Our flagship industrial Rope Making Machine is electrically driven and designed to produce ropes of various thicknesses from nylon, polyester, and polypropylene strands. Features a robust MS steel frame, 3-phase electric motor, multi-spool bobbin system, adjustable tension guides, and precision control panel. Ideal for rope manufacturers, packaging, and agricultural industries.</p>
+      <div class="pf-specs">
+        <div class="pf-spec"><div class="pf-spec-l">Motor Power</div><div class="pf-spec-v">3-Phase, 2–5 HP</div></div>
+        <div class="pf-spec"><div class="pf-spec-l">Rope Diameter</div><div class="pf-spec-v">3mm – 6mm</div></div>
+        <div class="pf-spec"><div class="pf-spec-l">Frame Material</div><div class="pf-spec-v">MS Steel Heavy Duty</div></div>
+        <div class="pf-spec"><div class="pf-spec-l">Output Speed</div><div class="pf-spec-v">960 RPM</div></div>
+      </div>
+      <div class="pf-price-row">
+        <div class="pf-price">₹1,60,000</div>
+        <div class="pf-price-note">+ GST<br>Ex-Factory Price</div>
+      </div>
+      <button class="btn-order" onclick="openModal('Rope Making Machine','₹1,60,000')">📦 ORDER NOW</button>
+    </div>
+  </div>
+
+  <!-- IMAGE GALLERY ROW -->
+  <div class="gallery-section">
+    <div class="section-label">// MACHINE GALLERY</div>
+    <h2 class="section-title" style="font-size:36px;">ROPE MACHINE <span style="color:var(--orange)">PHOTOS</span></h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <img src="assets/rope_machine_1.jpg" alt="Rope Machine View 1">
+      <img src="assets/rope_machine_2.jpg" alt="Rope Machine View 2">
+      <img src="assets/rope_machine_3.jpg" alt="Rope Machine View 3">
+    </div>
+  </div>
+
+  <!-- VIDEO SECTION -->
+  <div class="video-section">
+    <div class="section-label">// WATCH IN ACTION</div>
+    <h2 class="section-title" style="font-size:36px;">MACHINE <span style="color:var(--orange)">VIDEO</span></h2>
+    <div class="divider"></div>
+    <div class="video-wrap">
+      <video autoplay muted loop playsinline controls>
+        <source src="assets/rope_machine_video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-label">🎬 Rope Making Machine in Action — Watch How It Works</div>
+    </div>
+  </div>
+
+  <iframe width="100%" height="400"
+   src="https://www.youtube.com/embed/9YeRTLdeMFk"
+ title="YouTube video"
+  frameborder="0"
+allowfullscreen>
+</iframe>
+  <!-- JHATKA WIRE MACHINE -->
+  <div class="pf-card rev">
+    <div class="pf-media">
+      <img src="assets/rope_machine_4.jpg" alt="Jhatka Wire Machine">
+      <div class="pf-badge">POPULAR</div>
+    </div>
+    <div class="pf-body">
+      <div class="pf-tag">// MACHINE - 02 | INDUSTRIAL GRADE</div>
+      <div class="pf-title">Rope Making Machine</div>
+      <p class="pf-desc">The Rope Making Machine is engineered for high-volume rope manufacturing. Handles various rope materials with precision. Built on a sturdy blue MS angle frame with electric drive motor, widely used in construction, marine, and industrial applications. Available in single and dual unit configurations.</p>
+      <div class="pf-specs">
+        <div class="pf-spec"><div class="pf-spec-l">Configuration</div><div class="pf-spec-v">Single / Dual Unit</div></div>
+        <div class="pf-spec"><div class="pf-spec-l">Rope Diameter</div><div class="pf-spec-v">3mm – 6mm</div></div>
+        <div class="pf-spec"><div class="pf-spec-l">Drive</div><div class="pf-spec-v">Electric Motor</div></div>
+        <div class="pf-spec"><div class="pf-spec-l">Frame</div><div class="pf-spec-v">MS Angle Iron, Blue</div></div>
+      </div>
+      <div class="pf-price-row">
+        <div class="pf-price">₹1,60,000</div>
+        <div class="pf-price-note">+ GST<br>Single Unit</div>
+      </div>
+      <button class="btn-order" onclick="openModal('Rope Making Machine','₹1,60,000')">📦 ORDER NOW</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- SERVICES -->
+<div class="svc-section">
+  <div class="svc-section-inner">
+    <div class="section-label">// ADDITIONAL SERVICES</div>
+    <h2 class="section-title">OTHER <span style="color:var(--orange)">SERVICES</span></h2>
+    <div class="divider"></div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <span class="svc-icon">🔥</span>
+        <h4>WELDING SERVICES</h4>
+        <div class="svc-price">₹500 – ₹5,000 per job</div>
+        <p>Professional MIG, TIG, and arc welding for machine frames, gates, structures, automotive parts, and all metal fabrication. On-site and workshop available.</p>
+        <button class="btn-svc" onclick="openModal('Welding Services','₹500 – ₹5,000')">GET QUOTE</button>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">⚙</span>
+        <h4>MACHINE REPAIRS</h4>
+        <div class="svc-price">₹1,000 – ₹10,000 per job</div>
+        <p>Expert repair and maintenance for all types of industrial machines. Gearbox repair, motor rewinding, bearing replacement, and full overhauling.</p>
+        <button class="btn-svc" onclick="openModal('Machine Repairs','₹1,000 – ₹10,000')">GET QUOTE</button>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">🔩</span>
+        <h4>CUSTOM FABRICATION</h4>
+        <div class="svc-price">₹2,000 – ₹20,000 per job</div>
+        <p>Custom machine parts, frames, structures, and industrial equipment fabricated to your exact specifications. MS steel, SS, and aluminum work.</p>
+        <button class="btn-svc" onclick="openModal('Custom Fabrication','₹2,000 – ₹20,000')">GET QUOTE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3>📦 PLACE ORDER</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-prod" id="modalProdName">Product Name</div>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="orderName" placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="orderPhone" placeholder="+91 XXXXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>Quantity / Requirements</label>
+        <textarea id="orderQty" rows="3" placeholder="How many units? Any custom requirements?"></textarea>
+      </div>
+      <button class="btn-submit" onclick="sendOrder()">
+        <span>📱</span> SEND ORDER ON WHATSAPP
+      </button>
+      <div class="success-msg" id="successMsg">
+        <h4>✅ ORDER REQUEST SENT!</h4>
+        <p>We'll contact you shortly on WhatsApp.</p>
+      </div>
+    </div>23yj0
+  </div>
+</div>
+
+<script>
+// Page Navigation
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Smooth Scroll
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// Particles
+const particles = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.setProperty('--dur', (5 + Math.random() * 10) + 's');
+  p.style.setProperty('--delay', Math.random() * 5 + 's');
+  p.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+  particles.appendChild(p);
+}
+
+// Modal
+let currentProduct = '';
+let currentPrice = '';
+
+function openModal(product, price) {
+  currentProduct = product;
+  currentPrice = price;
+  document.getElementById('modalProdName').textContent = product + ' — ' + price;
+  document.getElementById('orderModal').classList.add('open');
+  document.getElementById('successMsg').classList.remove('show');
+}
+
+function closeModal(e) {
+  if (!e || e.target.id === 'orderModal') {
+    document.getElementById('orderModal').classList.remove('open');
+  }
+}
+
+function sendOrder() {
+  const name = document.getElementById('orderName').value;
+  const phone = document.getElementById('orderPhone').value;
+  const qty = document.getElementById('orderQty').value;
+  
+  if (!name || !phone) {
+    alert('Please fill in your name and phone number');
+    return;
+  }
+  
+  const message = `*New Order Request*%0A%0A` +
+    `*Product:* ${currentProduct}%0A` +
+    `*Price:* ${currentPrice}%0A` +
+    `*Name:* ${name}%0A` +
+    `*Phone:* ${phone}%0A` +
+    `*Requirements:* ${qty || 'N/A'}%0A%0A` +
+    `Sent from Parmod Kumar Engineering Works website`;
+  
+  window.open(`https://wa.me/919873737566?text=${message}`, '_blank');
+  document.getElementById('successMsg').classList.add('show');
+}
+
+function sendContact() {
+  const name = document.getElementById('cname').value;
+  const phone = document.getElementById('cphone').value;
+  const msg = document.getElementById('cmsg').value;
+  
+  if (!name || !phone) {
+    alert('Please fill in your name and phone number');
+    return;
+  }
+  
+  const message = `*New Enquiry*%0A%0A` +
+    `*Name:* ${name}%0A` +
+    `*Phone:* ${phone}%0A` +
+    `*Message:* ${msg || 'N/A'}%0A%0A` +
+    `Sent from Parmod Kumar Engineering Works website`;
+  
+  window.open(`https://wa.me/919873737566?text=${message}`, '_blank');
+}
+</script>
+
+</body>
+</html>
